@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from inventory import inventory
+from api import fetch_product
 
 app = Flask(__name__)
 
@@ -17,6 +18,13 @@ def get_inventory_item(item_id):
         if item["id"] == item_id:
             return jsonify(item), 200
     return jsonify({"error": "Product not found"}), 404
+
+@app.route("/search/<barcode>", methods=["GET"])
+def search_product(barcode):
+    result = fetch_product(barcode)
+    if not result:
+        return jsonify({"error": "Product has not been found"}), 404
+    return jsonify(result), 200
 
 @app.route("/inventory", methods=["POST"])
 def add_inventory_item():
