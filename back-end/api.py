@@ -14,15 +14,10 @@ def fetch_product(barcode):
         product = data.get("product", {})
         return {
             "barcode": barcode,
-            "status": data.get("status"),
-            "product": {
-                "product_name": product.get("product_name"),
-                "brands": product.get("brands"),
-                "ingredients_text": product.get("ingredients_text"),
-                "quantity": product.get("quantity"),
-                "image_url": product.get("image_url")
+        "product_name": product.get("product_name"),
+        "brand": product.get("brands"),
+        "ingredients": product.get("ingredients_text")
             }
-        }
 
     except requests.exceptions.RequestException:
         return None

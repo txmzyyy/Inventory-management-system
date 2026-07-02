@@ -42,6 +42,22 @@ def add_inventory_item():
     inventory.append(new_item)
     return jsonify(new_item), 201
 
+@app.route("/inventory/import/<barcode>", methods=["POST"])
+def import_product(barcode):
+    product = fetch_product(barcode)
+    if not product:
+        return jsonify({"error": "Product has not been found"}), 404
+    new_item = {
+        "id": len(inventory) + 1,
+        "barcode": product["barcode"],
+        "product_name": product["product_name"],
+        "brand": product["brand"],
+        "price": 0.0,
+        "stock": 0
+    }
+    inventory.append(new_item)
+    return jsonify(new_item), 201
+
 @app.route("/inventory/<int:item_id>", methods=["PATCH"])
 def update_item(item_id):
     data = request.get_json()
