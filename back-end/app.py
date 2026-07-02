@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
 from inventory import inventory
+from api import fetch_product
 
 app = Flask(__name__)
 
@@ -18,6 +19,13 @@ def get_inventory_item(item_id):
             return jsonify(item), 200
     return jsonify({"error": "Product not found"}), 404
 
+@app.route("/search/<barcode>", methods=["GET"])
+def search_product(barcode):
+    result = fetch_product(barcode)
+    if not result:
+        return jsonify({"error": "Product has not been found"}), 404
+    return jsonify(result), 200
+
 @app.route("/inventory", methods=["POST"])
 def add_inventory_item():
     data = request.get_json()
@@ -30,6 +38,22 @@ def add_inventory_item():
         "brand": data.get("brand"),
         "price": data.get("price"),
         "stock": data.get("stock")
+    }
+    inventory.append(new_item)
+    return jsonify(new_item), 201
+
+@app.route("/inventory/import/<barcode>", methods=["POST"])
+def import_product(barcode):
+    product = fetch_product(barcode)
+    if not product:
+        return jsonify({"error": "Product has not been found"}), 404
+    new_item = {
+        "id": len(inventory) + 1,
+        "barcode": product["barcode"],
+        "product_name": product["product_name"],
+        "brand": product["brand"],
+        "price": 0.0,
+        "stock": 0
     }
     inventory.append(new_item)
     return jsonify(new_item), 201
