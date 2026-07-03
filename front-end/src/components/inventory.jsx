@@ -71,10 +71,22 @@ function InventoryList() {
                 <td>{item.price}</td>
                 <td>{item.stock}</td>
                 <td>
-                  <button onClick={() => handleEdit(item)}>Edit</button>
-                  <button onClick={() => handleDelete(item.id)}style={{ marginLeft: "10px" }}>
-                    Delete
-                  </button>
+                  <button onClick={() => handleEdit(item)}
+                    style={{
+                    backgroundColor: "#60728b",
+                    color: "white",
+                    border: "none",
+                    padding: "8px 12px",
+                    borderRadius: "6px",
+                    cursor: "pointer"}} >Edit Item</button>
+                  <button onClick={() => handleDelete(item.id)}style={{ 
+                    backgroundColor: "red",
+                    color: "white",
+                    border: "none",
+                    padding: "8px 12px",
+                    borderRadius: "6px",
+                    cursor: "pointer",
+                    marginLeft: "10px" }}>Delete Item</button>
                 </td>
               </tr>
             ))}

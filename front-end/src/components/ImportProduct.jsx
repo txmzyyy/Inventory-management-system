@@ -19,14 +19,27 @@ function ImportProduct({fetchInventory}) {
 
   return (
     <div style={{ margin: "20px 0" }}>
-      <h2>Import Product (From OpenFoodFacts)</h2>
+      <h2>Import a Product (From OpenFoodFacts)</h2>
       <input
         type="text"
         placeholder="Enter barcode"
         value={barcode}
         onChange={(e) => setBarcode(e.target.value)}
+        style={{
+            padding: "8px",
+            borderRadius: "8px",
+            border: "1px solid #ccc",
+            margin: "5px"
+            }}
       />
-      <button onClick={handleImport}>Import</button>
+      <button onClick={handleImport}
+      style={{
+        backgroundColor: "#60728b",
+        color: "white",
+        border: "none",
+        padding: "8px 12px",
+        borderRadius: "6px",
+        cursor: "pointer"}}>Import Product</button>
     </div>
   );
 }
