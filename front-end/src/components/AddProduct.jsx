@@ -25,6 +25,8 @@ function AddProduct({fetchInventory}) {
         price: Number(form.price),
         stock: Number(form.stock)
       });
+      window.location.reload();
+      
       alert("Product has been added successfully!");
       setForm({
         barcode: "",
